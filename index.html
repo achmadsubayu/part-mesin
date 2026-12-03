@@ -654,6 +654,9 @@
         
         // PASTE URL WEB APP DARI APPS SCRIPT (TAHAP 1) DI BAWAH INI:
         const appsScriptUrl = 'https://script.google.com/macros/s/AKfycbyq17DNNrM-R1ENCJbPX40QdH3zom2B9ley8XLGa9ey5w4Pp04OlQPhLK6k0Z5kQszlxg/exec';
+
+        // URL WEB APP DARI APPS SCRIPT "Safety Stock (1)":
+        const safetyStockAppsScriptUrl = 'https://script.google.com/macros/s/AKfycbwNR_i5cSW_jSkRVAh9A02_q7P8qrKH318Lwg7Q4EPozuBQoBsifeX9kj4AdV8Br-s_Bw/exec';
         
         let globalData = []; 
         let selectedExcelFile = null;
@@ -2236,9 +2239,17 @@
                     localStorage.setItem("sps_stock_cache", JSON.stringify(cacheMap));
                     localStorage.setItem("sps_last_sync_info", syncBadgeText);
 
-                    // KIRIM DATA KE GOOGLE SHEETS VIA APPS SCRIPT
+                    // Siapkan peta seluruh kode material dari Excel untuk dikirim ke Safety Stock (1)
+                    const stockMapForSafetyStock = {};
+                    Object.keys(stockByCode).forEach(code => {
+                        stockMapForSafetyStock[code] = Math.round(stockByCode[code].total * 100) / 100;
+                    });
+
+                    // KIRIM DATA KE 2 GOOGLE SHEETS SEKALIGUS (ALL MACHINE + SAFETY STOCK)
+                    let notifParts = [];
+
                     if (appsScriptUrl && !appsScriptUrl.includes("PASTE_URL")) {
-                        btn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up fa-fade"></i> Menyimpan ${updatesForSheet.length} baris ke Google Sheets...`;
+                        btn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up fa-fade"></i> Menyimpan ${updatesForSheet.length} baris ke ALL MACHINE...`;
                         
                         await fetch(appsScriptUrl, {
                             method: "POST",
@@ -2246,8 +2257,26 @@
                             headers: { "Content-Type": "text/plain;charset=utf-8" },
                             body: JSON.stringify({ updates: updatesForSheet })
                         });
+                        notifParts.push(`• ${updatesForSheet.length} baris sparepart di spreadsheet ALL MACHINE berhasil di-update (termasuk penjumlahan WTH1 + WTH4).`);
+                    }
 
-                        alert(`Sukses Besar!\n\n• ${updatesForSheet.length} baris sparepart berhasil dihitung (termasuk penjumlahan WTH1 + WTH4).\n• Data stok telah dikirim dan otomatis tercatat di kolom STOCK Google Sheets kamu!`);
+                    if (safetyStockAppsScriptUrl && !safetyStockAppsScriptUrl.includes("PASTE_URL")) {
+                        btn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up fa-fade"></i> Mengupdate Stock on Hand di Safety Stock...`;
+
+                        await fetch(safetyStockAppsScriptUrl, {
+                            method: "POST",
+                            mode: "no-cors",
+                            headers: { "Content-Type": "text/plain;charset=utf-8" },
+                            body: JSON.stringify({
+                                fileName: fileName,
+                                stockMap: stockMapForSafetyStock
+                            })
+                        });
+                        notifParts.push(`• Stock on Hand & Order Qty di spreadsheet Safety Stock (${Object.keys(stockMapForSafetyStock).length} kode material Excel) otomatis ter-update!`);
+                    }
+
+                    if (notifParts.length > 0) {
+                        alert(`Sukses Besar!\n\n${notifParts.join("\n")}`);
                     } else {
                         alert(`Perhitungan Excel Berhasil (${updatesForSheet.length} item ter-update di web)!\n\nCATATAN: Untuk menyimpan otomatis ke Google Sheets, pastikan kamu sudah memasukkan URL Web App Apps Script pada variabel 'appsScriptUrl' di dalam kodingan.`);
                     }
@@ -2267,5 +2296,4 @@
             reader.readAsArrayBuffer(selectedExcelFile);
         }
     </script>
-</body>
 </html>
