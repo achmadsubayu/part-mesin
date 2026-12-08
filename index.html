@@ -249,6 +249,28 @@
         .form-group-rename label { display: block; font-size: 12.5px; font-weight: 600; color: var(--text-main); margin-bottom: 6px; }
         .form-group-rename input, .form-group-rename select { width: 100%; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13.5px; }
 
+        /* === TAMBAHAN CSS KOLABORASI SAFETY STOCK & DEADSTOCK === */
+        .ss-summary-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+        .ss-pill { background: #fff; border: 1px solid var(--border-color); border-radius: 6px; padding: 6px 10px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: all 0.15s; font-size: 11px; font-weight: 600; }
+        .ss-pill:hover { transform: translateY(-1px); box-shadow: 0 2px 4px rgba(0,0,0,0.06); }
+        .ss-pill .ss-count { font-size: 13.5px; font-weight: 700; }
+        .ss-pill.order { border-left: 3px solid #dc2626; color: #b91c1c; background: #fef2f2; }
+        .ss-pill.optimal { border-left: 3px solid #16a34a; color: #15803d; background: #f0fdf4; }
+        .ss-pill.hold { border-left: 3px solid #ea580c; color: #c2410c; background: #fff7ed; }
+        .ss-pill.deadstock { border-left: 3px solid #7c3aed; color: #6d28d9; background: #f5f3ff; }
+
+        .ss-sync-chip { font-size: 11px; color: var(--text-light); background: #f8fafc; border: 1px solid var(--border-color); padding: 3px 8px; border-radius: 12px; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; transition: all 0.15s; }
+        .ss-sync-chip:hover { border-color: var(--primary-blue); color: var(--primary-blue); }
+
+        .decision-cell-wrapper { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+        .decision-badge { padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+        .decision-badge.order { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+        .decision-badge.optimal { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+        .decision-badge.hold { background: #ffedd5; color: #c2410c; border: 1px solid #fed7aa; }
+        .decision-badge.deadstock { background: #ede9fe; color: #6d28d9; border: 1px solid #ddd6fe; }
+        .decision-badge.missing { background: #f1f5f9; color: #64748b; border: 1px solid #e2e8f0; font-weight: 600; }
+        .ss-meta-line { font-size: 10px; color: #64748b; white-space: nowrap; line-height: 1.25; }
+
         /* =========================================================================
            RESPONSIVE DESIGN KHUSUS HANDPHONE & TABLET (AGAR TIDAK BERANTAKAN)
            ========================================================================= */
@@ -290,6 +312,7 @@
             /* Kartu Ringkasan Stok & Tabel di HP */
             .stock-summary-bar { grid-template-columns: repeat(2, 1fr); gap: 6px; }
             .stock-summary-bar .summary-pill:first-child { grid-column: span 2; }
+            .ss-summary-bar { grid-template-columns: repeat(2, 1fr); gap: 6px; }
             .table-controls { flex-direction: column; gap: 8px; }
             .stock-filter-select { width: 100%; min-width: 0; }
             .table-container { height: 520px; }
@@ -483,7 +506,12 @@
                 <div class="card table-container">
                     <div class="viewer-header">
                         <span><i class="fa-solid fa-boxes-stacked" style="color: var(--primary-blue);"></i> Daftar Sparepart & Status Stok</span>
-                        <span style="color: var(--text-light); font-size: 13px;"><i class="fa-solid fa-list"></i> <span id="partCount">0</span> Items</span>
+                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <span class="ss-sync-chip" id="ssSyncStatusBadge" onclick="loadSafetyStockFromSheet(true)" title="Klik untuk tarik data terbaru dari Spreadsheet Safety Stock">
+                                <i class="fa-solid fa-spinner fa-spin"></i> Master SS...
+                            </span>
+                            <span style="color: var(--text-light); font-size: 13px;"><i class="fa-solid fa-list"></i> <span id="partCount">0</span> Items</span>
+                        </div>
                     </div>
 
                     <!-- Mini Summary Stok (5 Kategori) -->
@@ -510,6 +538,26 @@
                         </div>
                     </div>
 
+                    <!-- Ringkasan Keputusan Safety Stock & Deadstock (Klik untuk Filter Cepat) -->
+                    <div class="ss-summary-bar">
+                        <div class="ss-pill order" onclick="quickFilterStock('SS_ORDER')" title="Stok <= ROP, perlu segera di-order">
+                            <span><i class="fa-solid fa-cart-shopping"></i> Order (&le;ROP)</span>
+                            <span class="ss-count" id="sumSSOrder">0</span>
+                        </div>
+                        <div class="ss-pill optimal" onclick="quickFilterStock('SS_OPTIMAL')" title="Stok berada di antara ROP dan Max 4 bulan">
+                            <span><i class="fa-solid fa-shield-halved"></i> Optimal</span>
+                            <span class="ss-count" id="sumSSOptimal">0</span>
+                        </div>
+                        <div class="ss-pill hold" onclick="quickFilterStock('SS_HOLD')" title="Stok melebihi batas Max 4 bulan (Hold pembelian)">
+                            <span><i class="fa-solid fa-hand"></i> Hold (&gt;4 Bln)</span>
+                            <span class="ss-count" id="sumSSHold">0</span>
+                        </div>
+                        <div class="ss-pill deadstock" onclick="quickFilterStock('SS_DEADSTOCK')" title="Ada stok tetapi 0 pemakaian di histori BBK">
+                            <span><i class="fa-solid fa-box-archive"></i> Deadstock</span>
+                            <span class="ss-count" id="sumSSDeadstock">0</span>
+                        </div>
+                    </div>
+
                     <!-- Search & Filter Bar untuk Tabel -->
                     <div class="table-controls">
                         <div class="search-wrapper">
@@ -518,10 +566,19 @@
                         </div>
                         <select id="stockFilter" class="stock-filter-select" onchange="updateDashboard()">
                             <option value="ALL_STOCK">Semua Status Stok</option>
-                            <option value="READY">Stok Aman (>2)</option>
-                            <option value="LOW">Stok Menipis (1-2)</option>
-                            <option value="EMPTY">Stok Habis (0)</option>
-                            <option value="UNRECORDED">Belum Terdata</option>
+                            <optgroup label="Status Stok Gudang">
+                                <option value="READY">Stok Aman (>2)</option>
+                                <option value="LOW">Stok Menipis (1-2)</option>
+                                <option value="EMPTY">Stok Habis (0)</option>
+                                <option value="UNRECORDED">Belum Terdata</option>
+                            </optgroup>
+                            <optgroup label="Keputusan Safety Stock (4 Bln)">
+                                <option value="SS_ORDER">Perlu Order (&le; ROP)</option>
+                                <option value="SS_OPTIMAL">Stok Optimal (Aman)</option>
+                                <option value="SS_HOLD">Hold / Overstock (&gt; 4 Bln)</option>
+                                <option value="SS_DEADSTOCK">Deadstock (0 Pemakaian)</option>
+                                <option value="SS_MISSING">Belum di Master SS</option>
+                            </optgroup>
                         </select>
                     </div>
 
@@ -534,10 +591,11 @@
                                     <th>Kode Barang</th>
                                     <th>Tipe</th>
                                     <th style="text-align: center;">Stok Gudang (Total WTH)</th>
+                                    <th style="text-align: center;">Safety Stock &amp; Aksi</th>
                                 </tr>
                             </thead>
                             <tbody id="sparepartTableBody">
-                                <tr><td colspan="4" id="loadingMsg">Sedang memuat data dari Google Sheets <i class="fa-solid fa-spinner fa-spin"></i></td></tr>
+                                <tr><td colspan="5" id="loadingMsg">Sedang memuat data dari Google Sheets <i class="fa-solid fa-spinner fa-spin"></i></td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -1825,11 +1883,128 @@
         }
 
         // =========================================================================
-        // KODE ASLI KAMU DI BAWAH INI TIDAK DIUBAH SAMA SEKALI
+        // KOLABORASI DATA MASTER SAFETY STOCK (TARIK DARI SPREADSHEET SAFETY STOCK)
+        // =========================================================================
+        let safetyStockMap = {};
+
+        function applySafetyStockPayload(rawItems) {
+            safetyStockMap = {};
+            if (!rawItems) return;
+            Object.keys(rawItems).forEach(code => {
+                const v = rawItems[code];
+                if (Array.isArray(v)) {
+                    safetyStockMap[code] = {
+                        stock: Number(v[0]) || 0,
+                        ss: Number(v[1]) || 0,
+                        rop: Number(v[2]) || 0,
+                        max: Number(v[3]) || 0,
+                        pMax: Number(v[4]) || 0,
+                        ltMax: Number(v[5]) || 0,
+                        pAvg: Number(v[6]) || 0,
+                        ltAvg: Number(v[7]) || 0,
+                        orderQty: Number(v[8]) || 0
+                    };
+                }
+            });
+        }
+
+        function setSSBadgeStatus(htmlText) {
+            const el = document.getElementById("ssSyncStatusBadge");
+            if (el) el.innerHTML = htmlText;
+        }
+
+        async function loadSafetyStockFromSheet(showNotif = false) {
+            // 1. Muat cache lokal dulu agar tampilan instan
+            const cachedRaw = localStorage.getItem("sps_safety_stock_cache");
+            if (cachedRaw && Object.keys(safetyStockMap).length === 0) {
+                try {
+                    const parsed = JSON.parse(cachedRaw);
+                    applySafetyStockPayload(parsed.items);
+                } catch (e) {}
+            }
+
+            if (!safetyStockAppsScriptUrl || safetyStockAppsScriptUrl.includes("PASTE_URL")) {
+                setSSBadgeStatus(`<i class="fa-solid fa-circle-exclamation" style="color:#f59e0b;"></i> Master SS Off`);
+                return;
+            }
+
+            try {
+                setSSBadgeStatus(`<i class="fa-solid fa-spinner fa-spin"></i> Sync Master SS...`);
+                const res = await fetch(safetyStockAppsScriptUrl + '?t=' + Date.now(), { cache: "no-store" });
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                const json = await res.json();
+
+                if (json && json.status === "ok" && json.items) {
+                    applySafetyStockPayload(json.items);
+                    localStorage.setItem("sps_safety_stock_cache", JSON.stringify({
+                        updatedAt: json.updatedAt,
+                        items: json.items
+                    }));
+                    setSSBadgeStatus(`<i class="fa-solid fa-circle-check" style="color:#10b981;"></i> Master SS (${json.count})`);
+                    if (globalData.length > 0) updateDashboard();
+                    if (showNotif) alert(`Berhasil! ${json.count} data Safety Stock, ROP, dan Max Stock terbaru sudah disinkronkan ke web.`);
+                } else {
+                    throw new Error(json && json.message ? json.message : "Format data tidak sesuai");
+                }
+            } catch (err) {
+                console.warn("Gagal mengambil data Master Safety Stock:", err);
+                const cachedCount = Object.keys(safetyStockMap).length;
+                if (cachedCount > 0) {
+                    setSSBadgeStatus(`<i class="fa-solid fa-database" style="color:#f59e0b;"></i> Cache SS (${cachedCount})`);
+                } else {
+                    setSSBadgeStatus(`<i class="fa-solid fa-triangle-exclamation" style="color:#ef4444;"></i> Gagal Sync SS`);
+                }
+                if (showNotif) alert("Gagal menarik Master Safety Stock. Pastikan fungsi doGet(e) sudah ditambahkan dan di-Deploy dengan Versi Baru.");
+            }
+        }
+
+        // Menilai status keputusan per item secara real-time (menggabungkan stok web + master Safety Stock)
+        function evaluateSafetyStock(item) {
+            const kode = (item.kode || "").trim();
+            const ss = (kode && kode !== "-") ? safetyStockMap[kode] : null;
+
+            if (!ss) {
+                return { status: "SS_MISSING", ss: null };
+            }
+
+            // Gunakan stok aktual dari web jika ada, jika null gunakan Stock on Hand dari Master SS
+            const stok = (item.stok !== null && item.stok !== undefined) ? item.stok : ss.stock;
+            const coverage = ss.pAvg > 0 ? (stok / ss.pAvg) : null;
+
+            if (ss.pAvg <= 0 && ss.max <= 0) {
+                if (stok > 0) {
+                    return { status: "SS_DEADSTOCK", ss: ss, stok: stok, saranBeli: 0, coverage: null };
+                }
+                return { status: "SS_NONACTIVE", ss: ss, stok: stok, saranBeli: 0, coverage: null };
+            }
+
+            if (stok <= ss.rop) {
+                const saranBeli = Math.ceil(Math.max(0, ss.max - stok));
+                return { status: "SS_ORDER", ss: ss, stok: stok, saranBeli: saranBeli, coverage: coverage };
+            }
+
+            if (stok > ss.max || (coverage !== null && coverage > 4)) {
+                return { status: "SS_HOLD", ss: ss, stok: stok, saranBeli: 0, coverage: coverage };
+            }
+
+            return { status: "SS_OPTIMAL", ss: ss, stok: stok, saranBeli: 0, coverage: coverage };
+        }
+
+        function quickFilterStock(filterVal) {
+            const sel = document.getElementById("stockFilter");
+            sel.value = (sel.value === filterVal) ? "ALL_STOCK" : filterVal;
+            updateDashboard();
+        }
+
+        // =========================================================================
+        // KODE ASLI KAMU DI BAWAH INI TETAP UTUH (HANYA DITAMBAH RENDER KOLOM SS)
         // =========================================================================
         window.onload = async function() {
             initInventor3DViewer();
             await loadGrupJsonFromServer();
+
+            // Tarik data Master Safety Stock secara paralel di latar belakang
+            loadSafetyStockFromSheet(false);
 
             // Tambahkan timestamp agar browser selalu mengambil CSV paling baru (tidak kena cache)
             const freshCsvUrl = csvUrl + '&t=' + new Date().getTime();
@@ -1998,8 +2173,10 @@
                 return matchEngine && matchPlacement;
             });
 
-            // Hitung angka ringkasan stok (5 Kategori)
+            // Hitung angka ringkasan stok (5 Kategori) + 4 Kategori Keputusan Safety Stock
             let countReady = 0, countLow = 0, countEmpty = 0, countUnrecorded = 0;
+            let countSSOrder = 0, countSSOptimal = 0, countSSHold = 0, countSSDeadstock = 0;
+
             baseFiltered.forEach(item => {
                 if (item.stok === null) {
                     countUnrecorded++;
@@ -2010,6 +2187,12 @@
                 } else if (item.stok === 0) {
                     countEmpty++;
                 }
+
+                const evalSS = evaluateSafetyStock(item);
+                if (evalSS.status === "SS_ORDER") countSSOrder++;
+                else if (evalSS.status === "SS_OPTIMAL") countSSOptimal++;
+                else if (evalSS.status === "SS_HOLD") countSSHold++;
+                else if (evalSS.status === "SS_DEADSTOCK") countSSDeadstock++;
             });
 
             document.getElementById("sumTotal").innerText = baseFiltered.length;
@@ -2017,6 +2200,11 @@
             document.getElementById("sumLow").innerText = countLow;
             document.getElementById("sumEmpty").innerText = countEmpty;
             document.getElementById("sumUnrecorded").innerText = countUnrecorded;
+
+            document.getElementById("sumSSOrder").innerText = countSSOrder;
+            document.getElementById("sumSSOptimal").innerText = countSSOptimal;
+            document.getElementById("sumSSHold").innerText = countSSHold;
+            document.getElementById("sumSSDeadstock").innerText = countSSDeadstock;
 
             // Filter lanjutan berdasarkan Search Input & Dropdown Status Stok
             const finalFiltered = baseFiltered.filter(item => {
@@ -2027,6 +2215,9 @@
                 else if (stockFilter === "LOW") matchStock = (item.stok !== null && item.stok >= 1 && item.stok <= 2);
                 else if (stockFilter === "EMPTY") matchStock = (item.stok !== null && item.stok === 0);
                 else if (stockFilter === "UNRECORDED") matchStock = (item.stok === null);
+                else if (stockFilter.startsWith("SS_")) {
+                    matchStock = (evaluateSafetyStock(item).status === stockFilter);
+                }
 
                 return matchSearch && matchStock;
             });
@@ -2037,7 +2228,7 @@
             document.getElementById("partCount").innerText = finalFiltered.length;
 
             if (finalFiltered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#94a3b8; padding:30px;">Data sparepart tidak ditemukan untuk filter ini.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#94a3b8; padding:30px;">Data sparepart tidak ditemukan untuk filter ini.</td></tr>`;
             } else {
                 finalFiltered.forEach(item => {
                     const badgeClass = item.tipe.toUpperCase().includes("ELECTRICAL") ? "electrical" : "mechanical";
@@ -2057,6 +2248,40 @@
                         ? `<span class="wth-detail" title="Rincian lokasi penyimpanan">${item.wthBreakdown}</span>` 
                         : "";
 
+                    // Render Kolom Baru: Safety Stock & Rekomendasi Aksi
+                    const evalSS = evaluateSafetyStock(item);
+                    let decisionHtml = "";
+                    if (evalSS.status === "SS_MISSING") {
+                        decisionHtml = `<span class="decision-badge missing" title="Kode barang belum terdaftar di tab Safety Stock">Belum di Master SS</span>`;
+                    } else {
+                        const s = evalSS.ss;
+                        let badgeHtml = "";
+                        if (evalSS.status === "SS_ORDER") {
+                            const orderTxt = evalSS.saranBeli > 0 ? `ORDER ${evalSS.saranBeli} Pcs` : `ORDER (&le;ROP)`;
+                            badgeHtml = `<span class="decision-badge order"><i class="fa-solid fa-cart-shopping"></i> ${orderTxt}</span>`;
+                        } else if (evalSS.status === "SS_HOLD") {
+                            const blnTxt = evalSS.coverage !== null ? `${evalSS.coverage.toFixed(1)} bln` : `>Max`;
+                            badgeHtml = `<span class="decision-badge hold"><i class="fa-solid fa-hand"></i> HOLD (${blnTxt})</span>`;
+                        } else if (evalSS.status === "SS_DEADSTOCK") {
+                            badgeHtml = `<span class="decision-badge deadstock"><i class="fa-solid fa-box-archive"></i> DEADSTOCK</span>`;
+                        } else if (evalSS.status === "SS_OPTIMAL") {
+                            const blnTxt = evalSS.coverage !== null ? `${evalSS.coverage.toFixed(1)} bln` : `Aman`;
+                            badgeHtml = `<span class="decision-badge optimal"><i class="fa-solid fa-shield-halved"></i> OPTIMAL (${blnTxt})</span>`;
+                        } else {
+                            badgeHtml = `<span class="decision-badge missing">NON-AKTIF (0)</span>`;
+                        }
+
+                        const detailLine1 = `SS: <b>${s.ss}</b> | ROP: <b>${s.rop}</b> | Max: <b>${s.max}</b>`;
+                        const detailLine2 = `Avg: ${s.pAvg}/bln | LT: ${s.ltAvg} bln`;
+                        decisionHtml = `
+                            <div class="decision-cell-wrapper" title="Pemakaian Max: ${s.pMax}/bln | Lead Time Max: ${s.ltMax} bln">
+                                ${badgeHtml}
+                                <span class="ss-meta-line">${detailLine1}</span>
+                                <span class="ss-meta-line">${detailLine2}</span>
+                            </div>
+                        `;
+                    }
+
                     const tr = document.createElement("tr");
                     tr.title = "Klik untuk melihat komponen ini di 3D Viewer";
                     tr.onclick = () => {
@@ -2074,6 +2299,7 @@
                                 ${wthDetailHtml}
                             </div>
                         </td>
+                        <td style="text-align: center;">${decisionHtml}</td>
                     `;
                     tbody.appendChild(tr);
                 });
@@ -2228,7 +2454,7 @@
                         }
                     });
 
-                    // Update tampilan tabel di web terlebih dahulu
+                    // Update tampilan tabel di web terlebih dahulu (otomatis hitung ulang ORDER/HOLD/DEADSTOCK)
                     updateDashboard();
 
                     const fileName = selectedExcelFile.name;
@@ -2296,4 +2522,5 @@
             reader.readAsArrayBuffer(selectedExcelFile);
         }
     </script>
+</body>
 </html>
