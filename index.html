@@ -271,6 +271,56 @@
         .decision-badge.missing { background: #f1f5f9; color: #64748b; border: 1px solid #e2e8f0; font-weight: 600; }
         .ss-meta-line { font-size: 10px; color: #64748b; white-space: nowrap; line-height: 1.25; }
 
+        /* === TAMBAHAN CSS UPLOAD, REVISI & HAPUS MODEL 3D (.GLB) KE GITHUB === */
+        .btn-upload-3d { background-color: var(--primary-blue); color: #ffffff; border: none; padding: 10px 16px; border-radius: 6px; font-size: 13.5px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.2s; box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2); }
+        .btn-upload-3d:hover { background-color: var(--primary-blue-hover); transform: translateY(-1px); }
+
+        .modal-card.modal-3d-wide { max-width: 660px; }
+        .gh-config-box { background: #f8fafc; border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 16px; overflow: hidden; }
+        .gh-config-toggle { width: 100%; background: #f1f5f9; border: none; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 12.5px; font-weight: 700; color: var(--text-main); }
+        .gh-config-toggle:hover { background: #e2e8f0; }
+        .gh-config-body { padding: 12px 14px; border-top: 1px solid var(--border-color); display: none; }
+        .gh-config-body.open { display: block; }
+        .gh-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+        .gh-field label { display: block; font-size: 11.5px; font-weight: 600; color: var(--text-light); margin-bottom: 4px; }
+        .gh-field input, .gh-field select { width: 100%; padding: 8px 10px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 12.5px; outline: none; background: #fff; }
+        .gh-field input:focus, .gh-field select:focus { border-color: var(--primary-blue); }
+
+        .glb-target-card { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; }
+        .glb-filename-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #93c5fd; font-size: 12.5px; }
+        .glb-filename-code { font-family: monospace; font-weight: 700; color: #1e40af; background: #dbeafe; padding: 3px 8px; border-radius: 4px; }
+        .glb-status-pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 12px; display: inline-flex; align-items: center; gap: 5px; }
+        .glb-status-pill.exists { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+        .glb-status-pill.newfile { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+        .glb-status-pill.checking { background: #e2e8f0; color: #475569; }
+
+        .upload-dropzone.glb-zone:hover, .upload-dropzone.glb-zone.dragover { border-color: var(--primary-blue); background-color: #eff6ff; }
+        .upload-dropzone.glb-zone i { color: var(--primary-blue); }
+        .file-preview.glb-preview { background-color: #eff6ff; border-color: #bfdbfe; }
+        .file-preview.glb-preview .file-info i { color: var(--primary-blue); }
+        .file-preview.glb-preview .file-details h4 { color: #1e40af; }
+        .file-preview.glb-preview .file-details p { color: #2563eb; }
+
+        .btn-danger-3d { padding: 9px 14px; border: none; background: #ef4444; color: #fff; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background 0.15s; }
+        .btn-danger-3d:hover { background: #dc2626; }
+        .btn-danger-3d:disabled { background: #fca5a5; cursor: not-allowed; }
+
+        .gh-glb-list-section { margin-top: 18px; border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; }
+        .gh-glb-list-header { background: #f8fafc; padding: 9px 12px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; font-weight: 700; }
+        .gh-glb-list-body { max-height: 210px; overflow-y: auto; }
+        .gh-glb-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-bottom: 1px solid #f1f5f9; font-size: 12px; }
+        .gh-glb-row:last-child { border-bottom: none; }
+        .gh-glb-row:hover { background: #f8fafc; }
+        .gh-glb-row.current-active { background: #eff6ff; }
+        .gh-glb-info { display: flex; flex-direction: column; min-width: 0; }
+        .gh-glb-name { font-weight: 600; color: var(--text-main); font-family: monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .gh-glb-meta { font-size: 10.5px; color: var(--text-light); }
+        .gh-glb-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+        .btn-mini-gh { border: 1px solid var(--border-color); background: #fff; color: var(--text-main); padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s; }
+        .btn-mini-gh:hover { background: var(--primary-blue); color: #fff; border-color: var(--primary-blue); }
+        .btn-mini-gh.revise:hover { background: #f59e0b; color: #fff; border-color: #f59e0b; }
+        .btn-mini-gh.del:hover { background: #ef4444; color: #fff; border-color: #ef4444; }
+
         /* =========================================================================
            RESPONSIVE DESIGN KHUSUS HANDPHONE & TABLET (AGAR TIDAK BERANTAKAN)
            ========================================================================= */
@@ -299,7 +349,8 @@
             .filter-group { flex-direction: column; align-items: stretch; gap: 5px; }
             .filter-group select { width: 100%; min-width: 0; }
             .action-section { flex-direction: column; align-items: stretch; gap: 8px; }
-            .last-sync-info, .btn-upload-excel { width: 100%; justify-content: center; }
+            .last-sync-info, .btn-upload-excel, .btn-upload-3d { width: 100%; justify-content: center; }
+            .gh-grid-2 { grid-template-columns: 1fr; }
 
             /* 3D Viewer & Model Tree di HP */
             .viewer-container { height: 430px; }
@@ -373,11 +424,14 @@
                     </div>
                 </div>
 
-                <!-- TOMBOL UPDATE STOK EXCEL -->
+                <!-- TOMBOL UPDATE STOK EXCEL & UPLOAD MODEL 3D -->
                 <div class="action-section">
                     <div class="last-sync-info" id="lastSyncText">
                         <i class="fa-solid fa-clock-rotate-left"></i> Sumber Stok: Google Sheets
                     </div>
+                    <button class="btn-upload-3d" onclick="openUpload3DModal()" title="Upload, revisi, atau hapus file 3D (.glb) per bagian langsung ke GitHub">
+                        <i class="fa-solid fa-cubes"></i> Upload / Kelola 3D (.glb)
+                    </button>
                     <button class="btn-upload-excel" onclick="openUploadModal()">
                         <i class="fa-solid fa-file-excel"></i> Upload Update Stok (.xlsx)
                     </button>
@@ -685,6 +739,123 @@
                 <button class="btn-sync" id="btnSyncStock" onclick="processExcelAndSync()" disabled>
                     <i class="fa-solid fa-cloud-arrow-up"></i> Convert & Simpan ke Spreadsheet
                 </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL POP-UP UPLOAD / REVISI / HAPUS MODEL 3D (.GLB) PER BAGIAN KE GITHUB -->
+    <div class="modal-overlay" id="upload3DModal">
+        <div class="modal-card modal-3d-wide">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-cubes" style="color: var(--primary-blue);"></i> Kelola Model 3D (.glb) per Bagian &rarr; GitHub</h3>
+                <button class="modal-close" onclick="closeUpload3DModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <!-- Pengaturan Koneksi GitHub (Cukup Diisi Sekali per Browser) -->
+                <div class="gh-config-box">
+                    <button type="button" class="gh-config-toggle" onclick="toggleGithubConfigBox()">
+                        <span><i class="fa-brands fa-github"></i> Pengaturan Repository GitHub</span>
+                        <span id="ghConfigStatusBadge" class="glb-status-pill checking">Belum Dikonfigurasi</span>
+                    </button>
+                    <div class="gh-config-body" id="ghConfigBody">
+                        <div class="gh-grid-2">
+                            <div class="gh-field">
+                                <label>Username / Owner GitHub</label>
+                                <input type="text" id="ghOwnerInput" placeholder="contoh: achmadsubayu">
+                            </div>
+                            <div class="gh-field">
+                                <label>Nama Repository</label>
+                                <input type="text" id="ghRepoInput" placeholder="contoh: part-mesin-sps">
+                            </div>
+                        </div>
+                        <div class="gh-grid-2">
+                            <div class="gh-field">
+                                <label>Branch (default: main)</label>
+                                <input type="text" id="ghBranchInput" value="main" placeholder="main">
+                            </div>
+                            <div class="gh-field">
+                                <label>GitHub Personal Access Token (PAT)</label>
+                                <input type="password" id="ghTokenInput" placeholder="ghp_xxx atau github_pat_xxx">
+                            </div>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <span style="font-size:11px; color:var(--text-light);">
+                                <i class="fa-solid fa-lock"></i> Token tersimpan lokal di browser ini saja (izin: <b>Contents Read & Write</b>).
+                            </span>
+                            <button type="button" class="btn-sync" style="padding:7px 12px; font-size:12px;" onclick="saveAndTestGithubConfig()">
+                                <i class="fa-solid fa-plug-circle-check"></i> Simpan &amp; Tes Koneksi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pilihan Target Mesin & Bagian (Placement) -->
+                <div class="glb-target-card">
+                    <div class="gh-grid-2" style="margin-bottom:0;">
+                        <div class="gh-field">
+                            <label><i class="fa-solid fa-filter"></i> Pilih Engine / Mesin:</label>
+                            <select id="glbEngineSelect" onchange="onGlbEngineChange()"></select>
+                        </div>
+                        <div class="gh-field">
+                            <label><i class="fa-solid fa-layer-group"></i> Pilih Bagian (Placement):</label>
+                            <select id="glbPlacementSelect" onchange="updateGlbTargetStatus()"></select>
+                        </div>
+                    </div>
+                    <div class="glb-filename-row">
+                        <span>Target File GitHub: <span class="glb-filename-code" id="glbTargetFilenameDisplay">-</span></span>
+                        <span id="glbTargetStatusBadge" class="glb-status-pill checking">Cek status...</span>
+                    </div>
+                </div>
+
+                <!-- Dropzone Pilih File .GLB -->
+                <div class="upload-dropzone glb-zone" id="glbDropzone" onclick="document.getElementById('glbFileInput').click()">
+                    <i class="fa-solid fa-cube"></i>
+                    <p>Klik untuk pilih file 3D (.glb) atau Drag &amp; Drop di sini</p>
+                    <span>Nama file bebas, otomatis diubah ke nama target bagian di atas saat di-upload ke GitHub (Maks. 50 MB disarankan)</span>
+                    <input type="file" id="glbFileInput" accept=".glb" style="display: none;" onchange="handleGlbFileSelect(event)">
+                </div>
+
+                <!-- Preview File .GLB Terpilih -->
+                <div class="file-preview glb-preview" id="glbFilePreview">
+                    <div class="file-info">
+                        <i class="fa-solid fa-file-circle-check"></i>
+                        <div class="file-details">
+                            <h4 id="glbFileNameDisplay">model.glb</h4>
+                            <p id="glbFileSizeDisplay">Ukuran: 0 MB • Siap di-upload ke GitHub</p>
+                        </div>
+                    </div>
+                    <button class="modal-close" onclick="resetGlbFileInput()" title="Batal pilih file"><i class="fa-solid fa-trash-can" style="font-size: 15px;"></i></button>
+                </div>
+
+                <!-- Daftar File 3D (.glb) yang Sudah Ada di GitHub -->
+                <div class="gh-glb-list-section">
+                    <div class="gh-glb-list-header">
+                        <span><i class="fa-brands fa-github"></i> File 3D di GitHub (<span id="ghGlbCountBadge">0</span>)</span>
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <select id="ghGlbFilterMode" onchange="renderGithubGlbList()" style="min-width:0; padding:4px 8px; font-size:11.5px;">
+                                <option value="ENGINE">Khusus Mesin Ini</option>
+                                <option value="ALL">Semua File .glb</option>
+                            </select>
+                            <button type="button" class="btn-mini-gh" onclick="fetchGithubGlbList(true)" title="Refresh daftar dari GitHub">
+                                <i class="fa-solid fa-rotate"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="gh-glb-list-body" id="ghGlbListContainer">
+                        <div style="padding:14px; text-align:center; color:#94a3b8; font-size:12px;">Isi Pengaturan GitHub di atas untuk memuat daftar file 3D.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" style="justify-content: space-between;">
+                <button type="button" class="btn-danger-3d" id="btnDelete3DTarget" onclick="deleteTarget3DFromGithub()" disabled title="Hapus file 3D untuk bagian yang dipilih dari GitHub">
+                    <i class="fa-solid fa-trash-can"></i> Hapus 3D Bagian Ini
+                </button>
+                <div style="display:flex; gap:10px;">
+                    <button type="button" class="btn-cancel" onclick="closeUpload3DModal()">Tutup</button>
+                    <button type="button" class="btn-sync" id="btnUpload3DSubmit" onclick="uploadOrRevise3DToGithub()" disabled>
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Upload ke GitHub
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -1283,9 +1454,9 @@
         }
 
         // Memuat file GLB
-        function loadGlbToInventorViewer(glbFileName) {
+        function loadGlbToInventorViewer(glbFileName, forceReload = false) {
             if (!scene) initInventor3DViewer();
-            if (currentGlbUrl === glbFileName) return;
+            if (!forceReload && currentGlbUrl === glbFileName) return;
             currentGlbUrl = glbFileName;
 
             const treeListEl = document.getElementById("modelTreeList");
@@ -1304,8 +1475,11 @@
             document.getElementById("isolatedBanner").classList.remove("active");
 
             const loader = new THREE.GLTFLoader();
+            const actualGlbSrc = (typeof sessionGlbBlobMap !== "undefined" && sessionGlbBlobMap[glbFileName])
+                ? sessionGlbBlobMap[glbFileName]
+                : glbFileName;
             loader.load(
-                glbFileName,
+                actualGlbSrc,
                 function (gltf) {
                     currentLoadedModel = gltf.scene;
                     scene.add(currentLoadedModel);
@@ -2521,6 +2695,603 @@
 
             reader.readAsArrayBuffer(selectedExcelFile);
         }
+
+        // =========================================================================
+        // 7. FITUR BARU: UPLOAD, REVISI, & HAPUS MODEL 3D (.GLB) PER BAGIAN KE GITHUB
+        // =========================================================================
+        const GH_CONFIG_STORAGE_KEY = "sps_github_3d_config";
+        const sessionGlbBlobMap = {}; // Preview instan setelah upload/revisi tanpa tunggu rebuild GitHub Pages
+        let selectedGlbFile = null;
+        let githubGlbFilesCache = []; // Daftar file .glb dari root repository GitHub
+        let currentTargetExistingSha = null;
+
+        function getGithubConfig() {
+            let saved = {};
+            try {
+                saved = JSON.parse(localStorage.getItem(GH_CONFIG_STORAGE_KEY) || "{}");
+            } catch (e) {}
+
+            // Auto-deteksi Owner & Repo jika halaman sedang dibuka dari GitHub Pages (*.github.io)
+            let autoOwner = "";
+            let autoRepo = "";
+            if (window.location.hostname.endsWith(".github.io")) {
+                autoOwner = window.location.hostname.replace(".github.io", "");
+                const segs = window.location.pathname.split("/").filter(Boolean);
+                if (segs.length > 0) autoRepo = segs[0];
+            }
+
+            return {
+                owner: (saved.owner || autoOwner || "").trim(),
+                repo: (saved.repo || autoRepo || "").trim(),
+                branch: (saved.branch || "main").trim(),
+                token: (saved.token || "").trim()
+            };
+        }
+
+        function isGithubConfigured(cfg) {
+            return Boolean(cfg && cfg.owner && cfg.repo && cfg.token);
+        }
+
+        function toggleGithubConfigBox(forceOpen = null) {
+            const body = document.getElementById("ghConfigBody");
+            if (forceOpen === true) body.classList.add("open");
+            else if (forceOpen === false) body.classList.remove("open");
+            else body.classList.toggle("open");
+        }
+
+        function updateGithubConfigStatusBadge() {
+            const cfg = getGithubConfig();
+            const badge = document.getElementById("ghConfigStatusBadge");
+            if (isGithubConfigured(cfg)) {
+                badge.className = "glb-status-pill newfile";
+                badge.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${cfg.owner}/${cfg.repo}`;
+            } else {
+                badge.className = "glb-status-pill exists";
+                badge.innerHTML = `<i class="fa-solid fa-gear"></i> Isi Token GitHub`;
+            }
+        }
+
+        function openUpload3DModal() {
+            const cfg = getGithubConfig();
+            document.getElementById("ghOwnerInput").value = cfg.owner;
+            document.getElementById("ghRepoInput").value = cfg.repo;
+            document.getElementById("ghBranchInput").value = cfg.branch || "main";
+            document.getElementById("ghTokenInput").value = cfg.token;
+            updateGithubConfigStatusBadge();
+
+            // Buka panel pengaturan otomatis jika token belum diisi
+            toggleGithubConfigBox(!isGithubConfigured(cfg));
+
+            // Isi dropdown Engine & Placement di modal mengikuti data aktif
+            populateGlbModalDropdowns();
+            resetGlbFileInput();
+            document.getElementById("upload3DModal").classList.add("active");
+
+            if (isGithubConfigured(cfg)) {
+                fetchGithubGlbList(false);
+            } else {
+                updateGlbTargetStatus();
+            }
+        }
+
+        function closeUpload3DModal() {
+            document.getElementById("upload3DModal").classList.remove("active");
+        }
+
+        function populateGlbModalDropdowns(customEngine = null, customPlacement = null) {
+            const engineSelect = document.getElementById("glbEngineSelect");
+            const activeEngine = customEngine || document.getElementById("mesinSelect").value;
+            const activePlacement = customPlacement || document.getElementById("placementSelect").value;
+
+            const uniqueEngines = [...new Set(globalData.map(item => item.engine))].filter(e => e !== "");
+            engineSelect.innerHTML = "";
+            if (uniqueEngines.length === 0) {
+                engineSelect.innerHTML = `<option value="">Data mesin belum termuat</option>`;
+            } else {
+                uniqueEngines.forEach(eng => {
+                    const opt = document.createElement("option");
+                    opt.value = eng;
+                    opt.text = `Line ${eng}`;
+                    if (eng === activeEngine) opt.selected = true;
+                    engineSelect.appendChild(opt);
+                });
+            }
+
+            populateGlbPlacementDropdown(activePlacement);
+        }
+
+        function populateGlbPlacementDropdown(selectedPlacement = "ALL") {
+            const selectedEngine = document.getElementById("glbEngineSelect").value;
+            const placementSelect = document.getElementById("glbPlacementSelect");
+            placementSelect.innerHTML = `<option value="ALL">ALL (Keseluruhan)</option>`;
+
+            const engineData = globalData.filter(item => item.engine === selectedEngine);
+            const uniquePlacements = [...new Set(engineData.map(item => item.placement))].filter(p => p !== "GENERAL_AREA");
+
+            uniquePlacements.forEach(p => {
+                const opt = document.createElement("option");
+                opt.value = p;
+                opt.text = p;
+                if (p === selectedPlacement) opt.selected = true;
+                placementSelect.appendChild(opt);
+            });
+
+            if (selectedPlacement === "ALL") placementSelect.value = "ALL";
+            updateGlbTargetStatus();
+        }
+
+        function onGlbEngineChange() {
+            populateGlbPlacementDropdown("ALL");
+            renderGithubGlbList();
+        }
+
+        function getCurrentTargetGlbFilename() {
+            const eng = document.getElementById("glbEngineSelect").value;
+            const plc = document.getElementById("glbPlacementSelect").value;
+            if (!eng) return "";
+            const plcPart = plc === "ALL" ? "keseluruhan" : plc;
+            return `${eng}_${plcPart}.glb`;
+        }
+
+        async function saveAndTestGithubConfig() {
+            const owner = document.getElementById("ghOwnerInput").value.trim();
+            const repo = document.getElementById("ghRepoInput").value.trim();
+            const branch = document.getElementById("ghBranchInput").value.trim() || "main";
+            const token = document.getElementById("ghTokenInput").value.trim();
+
+            if (!owner || !repo || !token) {
+                alert("Mohon lengkapi Username GitHub, Nama Repository, dan Personal Access Token (PAT).");
+                return;
+            }
+
+            localStorage.setItem(GH_CONFIG_STORAGE_KEY, JSON.stringify({ owner, repo, branch, token }));
+            updateGithubConfigStatusBadge();
+
+            const ok = await fetchGithubGlbList(true);
+            if (ok) {
+                toggleGithubConfigBox(false);
+                alert(`Koneksi GitHub berhasil! Tersambung ke ${owner}/${repo} (branch: ${branch}).`);
+            }
+        }
+
+        async function fetchGithubGlbList(showErrorAlert = false) {
+            const cfg = getGithubConfig();
+            const listEl = document.getElementById("ghGlbListContainer");
+
+            if (!isGithubConfigured(cfg)) {
+                githubGlbFilesCache = [];
+                document.getElementById("ghGlbCountBadge").innerText = "0";
+                listEl.innerHTML = `<div style="padding:14px; text-align:center; color:#94a3b8; font-size:12px;">Silakan lengkapi Pengaturan GitHub di atas terlebih dahulu.</div>`;
+                updateGlbTargetStatus();
+                return false;
+            }
+
+            listEl.innerHTML = `<div style="padding:14px; text-align:center; color:#64748b; font-size:12px;"><i class="fa-solid fa-spinner fa-spin"></i> Membaca daftar file .glb dari GitHub...</div>`;
+
+            try {
+                const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`;
+                const res = await fetch(url, {
+                    headers: {
+                        "Authorization": `Bearer ${cfg.token}`,
+                        "Accept": "application/vnd.github+json"
+                    },
+                    cache: "no-store"
+                });
+
+                if (!res.ok) {
+                    const errJson = await res.json().catch(() => ({}));
+                    throw new Error(errJson.message || `HTTP ${res.status}`);
+                }
+
+                const items = await res.json();
+                githubGlbFilesCache = Array.isArray(items)
+                    ? items.filter(f => f.type === "file" && f.name.toLowerCase().endsWith(".glb"))
+                           .sort((a, b) => a.name.localeCompare(b.name))
+                    : [];
+
+                renderGithubGlbList();
+                updateGlbTargetStatus();
+                return true;
+            } catch (err) {
+                console.error("Gagal membaca repo GitHub:", err);
+                listEl.innerHTML = `<div style="padding:14px; text-align:center; color:#ef4444; font-size:12px;"><i class="fa-solid fa-triangle-exclamation"></i> Gagal terhubung ke GitHub: ${err.message}</div>`;
+                if (showErrorAlert) alert(`Gagal terhubung ke GitHub:\n${err.message}\n\nPastikan Username, Repo, Branch, dan Token (Contents: Read & Write) sudah benar.`);
+                return false;
+            }
+        }
+
+        function renderGithubGlbList() {
+            const listEl = document.getElementById("ghGlbListContainer");
+            const filterMode = document.getElementById("ghGlbFilterMode").value;
+            const selectedEngine = document.getElementById("glbEngineSelect").value;
+            const targetName = getCurrentTargetGlbFilename();
+
+            const filtered = filterMode === "ENGINE" && selectedEngine
+                ? githubGlbFilesCache.filter(f => f.name.toLowerCase().startsWith(selectedEngine.toLowerCase() + "_"))
+                : githubGlbFilesCache;
+
+            document.getElementById("ghGlbCountBadge").innerText = filtered.length;
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div style="padding:14px; text-align:center; color:#94a3b8; font-size:12px;">Belum ada file .glb di GitHub untuk filter ini.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = "";
+            filtered.forEach(file => {
+                const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+                const row = document.createElement("div");
+                row.className = "gh-glb-row" + (file.name === targetName ? " current-active" : "");
+
+                const infoDiv = document.createElement("div");
+                infoDiv.className = "gh-glb-info";
+                infoDiv.innerHTML = `
+                    <span class="gh-glb-name" title="${file.name}"><i class="fa-solid fa-cube" style="color:var(--primary-blue);"></i> ${file.name}</span>
+                    <span class="gh-glb-meta">Ukuran: ${sizeMB} MB</span>
+                `;
+
+                const actDiv = document.createElement("div");
+                actDiv.className = "gh-glb-actions";
+
+                const btnOpen = document.createElement("button");
+                btnOpen.type = "button";
+                btnOpen.className = "btn-mini-gh";
+                btnOpen.title = "Buka bagian ini di 3D Viewer";
+                btnOpen.innerHTML = `<i class="fa-solid fa-eye"></i> Buka`;
+                btnOpen.onclick = () => openGlbFromGithubList(file.name);
+
+                const btnRevise = document.createElement("button");
+                btnRevise.type = "button";
+                btnRevise.className = "btn-mini-gh revise";
+                btnRevise.title = "Pilih bagian ini untuk direvisi/timpa";
+                btnRevise.innerHTML = `<i class="fa-solid fa-pen"></i> Revisi`;
+                btnRevise.onclick = () => selectGlbForRevision(file.name);
+
+                const btnDel = document.createElement("button");
+                btnDel.type = "button";
+                btnDel.className = "btn-mini-gh del";
+                btnDel.title = "Hapus file 3D ini dari GitHub";
+                btnDel.innerHTML = `<i class="fa-solid fa-trash-can"></i>`;
+                btnDel.onclick = () => deleteSpecificGlbFromGithub(file.name, file.sha);
+
+                actDiv.appendChild(btnOpen);
+                actDiv.appendChild(btnRevise);
+                actDiv.appendChild(btnDel);
+
+                row.appendChild(infoDiv);
+                row.appendChild(actDiv);
+                listEl.appendChild(row);
+            });
+        }
+
+        function parseEnginePlacementFromGlbName(fileName) {
+            const clean = fileName.replace(/\.glb$/i, "");
+            const idx = clean.indexOf("_");
+            if (idx === -1) return null;
+            const eng = clean.slice(0, idx);
+            const rawPlc = clean.slice(idx + 1);
+            const plc = rawPlc.toLowerCase() === "keseluruhan" ? "ALL" : rawPlc;
+            return { engine: eng, placement: plc };
+        }
+
+        function openGlbFromGithubList(fileName) {
+            const parsed = parseEnginePlacementFromGlbName(fileName);
+            if (!parsed) return;
+            const mesinSel = document.getElementById("mesinSelect");
+            const hasEng = Array.from(mesinSel.options).some(o => o.value === parsed.engine);
+            if (hasEng) {
+                mesinSel.value = parsed.engine;
+                updatePlacementsAndDashboard();
+                const plcSel = document.getElementById("placementSelect");
+                const hasPlc = Array.from(plcSel.options).some(o => o.value === parsed.placement);
+                if (hasPlc) {
+                    plcSel.value = parsed.placement;
+                    updateDashboard();
+                }
+            } else {
+                document.getElementById("activeModelName").innerText = fileName;
+                loadGlbToInventorViewer(fileName, true);
+            }
+            closeUpload3DModal();
+        }
+
+        function selectGlbForRevision(fileName) {
+            const parsed = parseEnginePlacementFromGlbName(fileName);
+            if (parsed) {
+                populateGlbModalDropdowns(parsed.engine, parsed.placement);
+            }
+            document.getElementById("glbFileInput").click();
+        }
+
+        function updateGlbTargetStatus() {
+            const targetFile = getCurrentTargetGlbFilename();
+            document.getElementById("glbTargetFilenameDisplay").innerText = targetFile || "-";
+
+            const badge = document.getElementById("glbTargetStatusBadge");
+            const btnDelete = document.getElementById("btnDelete3DTarget");
+            const btnUpload = document.getElementById("btnUpload3DSubmit");
+            const cfg = getGithubConfig();
+
+            const existing = githubGlbFilesCache.find(f => f.name === targetFile);
+            currentTargetExistingSha = existing ? existing.sha : null;
+
+            if (!isGithubConfigured(cfg)) {
+                badge.className = "glb-status-pill checking";
+                badge.innerHTML = `<i class="fa-solid fa-circle-info"></i> Token GitHub belum diisi`;
+                btnDelete.disabled = true;
+                btnUpload.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> Upload ke GitHub`;
+                btnUpload.disabled = !selectedGlbFile;
+                return;
+            }
+
+            if (existing) {
+                const sizeMB = (existing.size / (1024 * 1024)).toFixed(2);
+                badge.className = "glb-status-pill exists";
+                badge.innerHTML = `<i class="fa-solid fa-rotate"></i> Sudah Ada (${sizeMB} MB) — Mode Revisi`;
+                btnDelete.disabled = false;
+                btnUpload.innerHTML = `<i class="fa-solid fa-arrows-rotate"></i> Revisi (Timpa) di GitHub`;
+            } else {
+                badge.className = "glb-status-pill newfile";
+                badge.innerHTML = `<i class="fa-solid fa-plus"></i> Belum Ada — Upload Baru`;
+                btnDelete.disabled = true;
+                btnUpload.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> Upload ke GitHub`;
+            }
+
+            btnUpload.disabled = !selectedGlbFile || !targetFile;
+            renderGithubGlbList();
+        }
+
+        function handleGlbFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            applySelectedGlbFile(file);
+        }
+
+        function applySelectedGlbFile(file) {
+            if (!file.name.toLowerCase().endsWith(".glb")) {
+                alert("Format file harus .glb (3D GLTF Binary).");
+                resetGlbFileInput();
+                return;
+            }
+            const sizeMB = file.size / (1024 * 1024);
+            if (sizeMB > 95) {
+                alert(`Ukuran file ${sizeMB.toFixed(1)} MB terlalu besar untuk batas GitHub API (maks 100 MB). Kompres file GLB terlebih dahulu.`);
+                resetGlbFileInput();
+                return;
+            }
+
+            selectedGlbFile = file;
+            document.getElementById("glbFileNameDisplay").innerText = file.name;
+            const warnTxt = sizeMB > 50 ? " • (File >50MB, upload mungkin butuh waktu agak lama)" : " • Siap di-upload ke GitHub";
+            document.getElementById("glbFileSizeDisplay").innerText = `Ukuran: ${sizeMB.toFixed(2)} MB${warnTxt}`;
+            document.getElementById("glbDropzone").style.display = "none";
+            document.getElementById("glbFilePreview").classList.add("active");
+            updateGlbTargetStatus();
+        }
+
+        function resetGlbFileInput() {
+            selectedGlbFile = null;
+            const inp = document.getElementById("glbFileInput");
+            if (inp) inp.value = "";
+            const dz = document.getElementById("glbDropzone");
+            const pv = document.getElementById("glbFilePreview");
+            if (dz) dz.style.display = "block";
+            if (pv) pv.classList.remove("active");
+            const btnUpload = document.getElementById("btnUpload3DSubmit");
+            if (btnUpload) btnUpload.disabled = true;
+        }
+
+        function fileToBase64Content(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const dataUrl = String(reader.result || "");
+                    const commaIdx = dataUrl.indexOf(",");
+                    resolve(commaIdx !== -1 ? dataUrl.slice(commaIdx + 1) : dataUrl);
+                };
+                reader.onerror = () => reject(new Error("Gagal membaca file 3D."));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function getLatestGithubFileSha(cfg, fileName) {
+            const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodeURIComponent(fileName)}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`;
+            const res = await fetch(url, {
+                headers: {
+                    "Authorization": `Bearer ${cfg.token}`,
+                    "Accept": "application/vnd.github+json"
+                },
+                cache: "no-store"
+            });
+            if (res.status === 404) return null;
+            if (!res.ok) return currentTargetExistingSha;
+            const data = await res.json();
+            return data.sha || null;
+        }
+
+        async function uploadOrRevise3DToGithub() {
+            const cfg = getGithubConfig();
+            if (!isGithubConfigured(cfg)) {
+                toggleGithubConfigBox(true);
+                alert("Silakan isi Pengaturan Repository GitHub (Owner, Repo, dan Token) terlebih dahulu.");
+                return;
+            }
+
+            const targetFileName = getCurrentTargetGlbFilename();
+            if (!targetFileName || !selectedGlbFile) return;
+
+            const btn = document.getElementById("btnUpload3DSubmit");
+            const btnDel = document.getElementById("btnDelete3DTarget");
+            const oldHtml = btn.innerHTML;
+            btn.disabled = true;
+            btnDel.disabled = true;
+
+            try {
+                btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Mengecek file di GitHub...`;
+                const latestSha = await getLatestGithubFileSha(cfg, targetFileName);
+                const isRevision = Boolean(latestSha);
+
+                btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Mengonversi file 3D...`;
+                const base64Content = await fileToBase64Content(selectedGlbFile);
+
+                btn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up fa-fade"></i> ${isRevision ? "Merevisi" : "Mengupload"} ke GitHub...`;
+                const putUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodeURIComponent(targetFileName)}`;
+                const bodyPayload = {
+                    message: `${isRevision ? "Revisi" : "Upload"} 3D model ${targetFileName} via Web App`,
+                    content: base64Content,
+                    branch: cfg.branch
+                };
+                if (latestSha) bodyPayload.sha = latestSha;
+
+                const res = await fetch(putUrl, {
+                    method: "PUT",
+                    headers: {
+                        "Authorization": `Bearer ${cfg.token}`,
+                        "Accept": "application/vnd.github+json",
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(bodyPayload)
+                });
+
+                if (!res.ok) {
+                    const errJson = await res.json().catch(() => ({}));
+                    throw new Error(errJson.message || `HTTP ${res.status}`);
+                }
+
+                // Simpan Blob URL sesi agar langsung tampil seketika di 3D Viewer tanpa tunggu deploy GitHub Pages
+                if (sessionGlbBlobMap[targetFileName]) {
+                    URL.revokeObjectURL(sessionGlbBlobMap[targetFileName]);
+                }
+                sessionGlbBlobMap[targetFileName] = URL.createObjectURL(selectedGlbFile);
+
+                // Pindahkan tampilan utama ke Engine & Placement yang baru di-upload agar langsung terlihat
+                const uploadedEngine = document.getElementById("glbEngineSelect").value;
+                const uploadedPlacement = document.getElementById("glbPlacementSelect").value;
+                if (document.getElementById("mesinSelect").value !== uploadedEngine) {
+                    document.getElementById("mesinSelect").value = uploadedEngine;
+                    updatePlacementsAndDashboard();
+                }
+                document.getElementById("placementSelect").value = uploadedPlacement;
+                document.getElementById("activeModelName").innerText = targetFileName;
+                document.getElementById("mesinViewer").src = targetFileName;
+                updateDashboard();
+                loadGlbToInventorViewer(targetFileName, true);
+
+                resetGlbFileInput();
+                await fetchGithubGlbList(false);
+
+                alert(`Berhasil!\n\nFile "${targetFileName}" sudah ${isRevision ? "direvisi (ditimpa)" : "di-upload"} ke repository GitHub (${cfg.owner}/${cfg.repo}).\n\nModel 3D langsung tampil di layar ini, dan akan aktif di semua perangkat setelah GitHub Pages selesai build (±1 menit).`);
+            } catch (err) {
+                console.error("Error upload 3D ke GitHub:", err);
+                alert(`Gagal upload ke GitHub:\n${err.message}`);
+            } finally {
+                btn.innerHTML = oldHtml;
+                updateGlbTargetStatus();
+            }
+        }
+
+        async function deleteTarget3DFromGithub() {
+            const targetFileName = getCurrentTargetGlbFilename();
+            if (!targetFileName) return;
+            await deleteSpecificGlbFromGithub(targetFileName, currentTargetExistingSha);
+        }
+
+        async function deleteSpecificGlbFromGithub(fileName, cachedSha = null) {
+            const cfg = getGithubConfig();
+            if (!isGithubConfigured(cfg)) {
+                alert("Pengaturan GitHub belum lengkap.");
+                return;
+            }
+
+            if (!confirm(`Yakin ingin MENGHAPUS file 3D "${fileName}" secara permanen dari GitHub?`)) return;
+
+            const btnDel = document.getElementById("btnDelete3DTarget");
+            const oldDelHtml = btnDel.innerHTML;
+            btnDel.disabled = true;
+            btnDel.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Menghapus...`;
+
+            try {
+                const shaToUse = await getLatestGithubFileSha(cfg, fileName) || cachedSha;
+                if (!shaToUse) {
+                    throw new Error("File tidak ditemukan di GitHub.");
+                }
+
+                const delUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodeURIComponent(fileName)}`;
+                const res = await fetch(delUrl, {
+                    method: "DELETE",
+                    headers: {
+                        "Authorization": `Bearer ${cfg.token}`,
+                        "Accept": "application/vnd.github+json",
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        message: `Hapus 3D model ${fileName} via Web App`,
+                        sha: shaToUse,
+                        branch: cfg.branch
+                    })
+                });
+
+                if (!res.ok) {
+                    const errJson = await res.json().catch(() => ({}));
+                    throw new Error(errJson.message || `HTTP ${res.status}`);
+                }
+
+                if (sessionGlbBlobMap[fileName]) {
+                    URL.revokeObjectURL(sessionGlbBlobMap[fileName]);
+                    delete sessionGlbBlobMap[fileName];
+                }
+
+                // Jika file yang dihapus sedang tampil di 3D Viewer, kosongkan viewer
+                if (currentGlbUrl === fileName) {
+                    clearHoverHighlight();
+                    if (currentLoadedModel) {
+                        scene.remove(currentLoadedModel);
+                        currentLoadedModel = null;
+                    }
+                    rawMeshParts = [];
+                    displayTreeItems = [];
+                    currentIsolatedItem = null;
+                    multiSelectedItems = [];
+                    document.getElementById("modelTreeList").innerHTML = `<li style="padding: 15px; color: #f87171; text-align: center;">File <b>${fileName}</b> telah dihapus dari GitHub.</li>`;
+                    document.getElementById("meshCountBadge").innerText = "0 Part";
+                    document.getElementById("btnShowAllParts").style.display = "none";
+                    document.getElementById("isolatedBanner").classList.remove("active");
+                }
+
+                await fetchGithubGlbList(false);
+                alert(`Berhasil! File "${fileName}" telah dihapus dari GitHub.`);
+            } catch (err) {
+                console.error("Gagal hapus file 3D:", err);
+                alert(`Gagal menghapus file dari GitHub:\n${err.message}`);
+            } finally {
+                btnDel.innerHTML = oldDelHtml;
+                updateGlbTargetStatus();
+            }
+        }
+
+        // Aktifkan Drag & Drop pada Dropzone 3D (.glb)
+        (function initGlbDropzoneDragDrop() {
+            const dz = document.getElementById("glbDropzone");
+            if (!dz) return;
+            ["dragenter", "dragover"].forEach(evt => {
+                dz.addEventListener(evt, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dz.classList.add("dragover");
+                });
+            });
+            ["dragleave", "drop"].forEach(evt => {
+                dz.addEventListener(evt, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dz.classList.remove("dragover");
+                });
+            });
+            dz.addEventListener("drop", (e) => {
+                const files = e.dataTransfer && e.dataTransfer.files;
+                if (files && files.length > 0) applySelectedGlbFile(files[0]);
+            });
+        })();
     </script>
 </body>
 </html>
